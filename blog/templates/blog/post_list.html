@@ -1,30 +1,51 @@
-<html>
+
+{% load static %}{#Imstrucción para Django que no llega al navegador#}
+<!DOCTYPE html>{#Indica al navegador que es un HTML moderno#}
+<html lang="es">
 
 <head>
+    <meta charset="utf-8">{#no tengo mmuy claro para qué ahora es necesario si en las prrimeras pruebas no hacía falta#}
     <title>Plantilla Joel</title>
+
+    {# Bootstrap: librería externa de estilos (rejilla, tipografía, márgenes) #}
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css">
+    
+    {# Fuente Open Sans que he seleccionado desde Google Fonts #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    
+    {# Estilos del blog que he definido yo en mi css. Va al final para que tenga prioridad #}
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+    
 </head>    
 <body>
-    <div>
-        <h1>Bienvenidos a la librería independiente!!!</h1>
-        <p>Parece que <strong>funciona!!!</strong></p>
-        <p> Un blog para compartir contenido sobre literatura a través de nuestras reseñas de libros, anunciar eventos y compartir reflexiones literarias. </p>
-        <div style="margin-bottom: 40px;">{# EL separador de texto que más me convence. Actua como una separación de secciones#}
-            <h2></h2>
+        {# Esta clase traede mi css la Cabecera: franja naranja con el título (estilos en .page-header) #}
+        <div class="page-header">
+            <h1><a href="/"> Bienvenidos a la librería independiente!!!</a></h1>
+            <p> Un blog para compartir contenido sobre literatura a través de nuestras reseñas de libros, anunciar eventos y compartir reflexiones literarias. </p>
         </div>
-    </div>
-    <div>
-        {% for post in posts %}
-            <div>
-                <p>  {{ post.published_date }}</p>
-                <h2><a href="">{{ post.title }}</a></h2>
-                <p>{{ post.text|linebreaksbr }}</p>
-                {# He probado a añadir <hr> pero queda una línea que visalmente me ayuda a separar los post pero no es bonita#}
-                <div style="margin-bottom: 40px;"> {# EL separador de texto que más me convence. Actua como una separación de secciones#}
-                    <h2></h2>
-                    
+            {# Contenido principal. Rejilla de Bootstrap: container > row > col-md-8 #}
+            {# (col-md-8 = 8 de 12 columnas, para que las líneas no ocupen toda la pantalla) #}
+            <div class="content container">
+                {#Seguimos elimeinando la gestión manual de formato del html para traerla desde el css#}
+                <div class="row"> 
+                    <div class="col-md-8">
+                        {#ahora hacemos un bloque y el for post in post#}
+                        {% for post in posts %}
+                        
+                            <div class="post">
+                                <div class="date">
+                                    <p>  {{ post.published_date|date:"d/m/Y" }}</p>
+                                </div>
+                                    <h2><a href="">{{ post.title }}</a></h2>
+                                <p>{{ post.text|linebreaksbr }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
-        {% endfor %}
-    </div>  
+        
 </body>
 </html>

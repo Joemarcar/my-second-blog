@@ -1,0 +1,65 @@
+
+@charset "UTF-8";
+
+/* Fuente general del blog (cargada desde Google Fonts en post_list.html) */
+body {
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* Cabecera: franja azul con el título */
+.page-header {
+    background-color: #0b3d91;
+    margin-top: 0;
+    padding: 20px 20px 20px 40px;
+}
+
+/* Título y texto de la cabecera en blanco, sin subrayado */
+.page-header h1, .page-header h1 a, .page-header h1 a:visited, .page-header h1 a:active {
+    color:#ffffff;
+    font-size: 36pt;
+    text-decoration: none;
+}
+.page-header p {
+    color: #ffffff;
+}
+
+/* Sangría del bloque de contenido (posts) */
+.content {
+    margin-left: 40px;
+}
+
+/* CAMBIO respecto al tutorial: Open Sans en lugar de Lobster en los títulos */
+h1, h2, h3, h4 {
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* Fecha de publicación en gris */
+.date {
+    color: #828282;
+}
+
+/* Estilos para los formularios (capítulo "Formularios de Django") */
+.save {
+    float: right;
+}
+.post-form textarea, .post-form input {
+    width: 100%;
+}
+
+/* Icono del menú superior (capítulo "Amplía tu aplicación") */
+.top-menu, .top-menu:hover, .top-menu:visited {
+    color: #ffffff;
+    float: right;
+    font-size: 26pt;
+    margin-right: 20px;
+}
+
+/* Separación entre publicaciones */
+.post {
+    margin-bottom: 70px;
+}
+
+/* CAMBIO respecto al tutorial: títulos de los posts en azul en lugar de negro */
+.post h2 a, .post h2 a:visited {
+    color: #0B3D91;
+}

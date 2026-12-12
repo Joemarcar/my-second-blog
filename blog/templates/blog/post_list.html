@@ -4,8 +4,8 @@
 <html lang="es">
 
 <head>
-    <meta charset="utf-8">{#no tengo mmuy claro para qué ahora es necesario si en las prrimeras pruebas no hacía falta#}
-    <title>Plantilla Joel</title>
+    <meta charset="utf-8">{#garantiza que se lean siemre bien todos los caracteres UTf8 auqnue se habra fuera de django o haya cambios en la config#}
+    <title>Blog Librería</title>
 
     {# Bootstrap: librería externa de estilos (rejilla, tipografía, márgenes) #}
     <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
@@ -21,9 +21,9 @@
     
 </head>    
 <body>
-        {# Esta clase traede mi css la Cabecera: franja naranja con el título (estilos en .page-header) #}
+        {# Esta clase trae de mi css la Cabecera: franja azul con el título (estilos en .page-header) #}
         <div class="page-header">
-            <h1><a href="/"> Bienvenidos a la librería independiente!!!</a></h1>
+            <h1><a href="/"> Bienvenidos a la librería independiente</a></h1>
             <p> Un blog para compartir contenido sobre literatura a través de nuestras reseñas de libros, anunciar eventos y compartir reflexiones literarias. </p>
         </div>
             {# Contenido principal. Rejilla de Bootstrap: container > row > col-md-8 #}
@@ -32,7 +32,7 @@
                 {#Seguimos elimeinando la gestión manual de formato del html para traerla desde el css#}
                 <div class="row"> 
                     <div class="col-md-8">
-                        {#ahora hacemos un bloque y el for post in post#}
+                        {#ahora hacemos un bloque y el for post in posts#}
                         {% for post in posts %}
                         
                             <div class="post">

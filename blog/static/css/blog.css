@@ -1,12 +1,12 @@
-
-@charset "UTF-8";
+@charset "UTF-8"; /*tiene que ir en la primera línea.Si no es lo primero del archivo, el navegador lo ignora*/
 
 /* Fuente general del blog (cargada desde Google Fonts en post_list.html) */
 body {
     font-family: 'Open Sans', sans-serif;
 }
 
-/* Cabecera: franja azul con el título */
+/* Cabecera: franja con el título.
+   CAMBIO respecto al tutorial: fondo azul (#0b3d91) en lugar de naranja (#C25100) */
 .page-header {
     background-color: #0b3d91;
     margin-top: 0;

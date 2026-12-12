@@ -1,7 +1,25 @@
+# Archivos y carpetas que Git NO debe guardar ni subir a GitHub.
+
+# Archivos compilados de Python (se regeneran solos al ejecutar el código)
 *.pyc
-*~
 __pycache__
+
+# Copias de seguridad temporales que crean algunos editores
+*~
+
+# Entorno virtual: se recrea en cada equipo con
+#   python -m venv myvenv
+#   pip install -r requirements.txt
 myvenv
+
+# Base de datos local: contiene los datos (posts, usuarios), no el código.
+# Cada instalación tiene la suya.
 db.sqlite3
+
+# Carpeta donde 'collectstatic' reúne los estáticos al publicar (STATIC_ROOT).
+# La barra inicial limita la regla a la carpeta 'static' de la raíz del proyecto:
+# blog/static (nuestro CSS) SÍ se sube.
 /static
+
+# Archivo de sistema que crea macOS en cada carpeta
 .DS_Store

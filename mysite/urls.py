@@ -1,25 +1,28 @@
 """
-URL configuration for mysite project.
+Rutas principales del proyecto mysite (URLconf raíz).
 
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.2/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+Es el punto de entrada de todas las peticiones: Django revisa la lista
+urlpatterns de arriba abajo y envía cada URL a la primera ruta que coincide.
+
+Este archivo solo reparte las peticiones entre aplicaciones. Las rutas
+concretas de cada una se definen en su propio urls.py (por ejemplo, blog/urls.py).
+
+Documentación: https://docs.djangoproject.com/en/5.2/topics/http/urls/
 """
 from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
+
+# Panel de administración de Django: http://127.0.0.1:8000/admin/
+# Desde aquí el cliente crea, edita y publica los posts sin tocar código. 
+
     path('admin/', admin.site.urls),
-        # Dejamos en blog/urls.py todas las rutas del blog que puedan ir surgiendo, para que cada app
-    # gestione sus propias páginas y el proyecto sea fácil de ampliar.
+
+# Dejamos en blog/urls.py todas las rutas del blog que puedan ir surgiendo, para que cada app
+# Página principal del blog: http://127.0.0.1:8000/
+# include() delega en blog/urls.py todas las rutas del blog, para que cada
+# gestione sus propias páginas y el proyecto sea fácil de ampliar.
+
     path('', include('blog.urls')),
 ]
